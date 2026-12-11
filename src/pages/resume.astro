@@ -7,16 +7,84 @@ const contactLinks = [
 	{ label: "LinkedIn", href: "https://www.linkedin.com/in/robert-beach-28167b11/" },
 ];
 
-const highlights = [
-	"Architected modeling and verification software supporting 25,000+ residential HVAC builds",
-	"Co-inventor on 2 U.S. utility patents for residential HVAC air distribution hardware",
-	"Published DOE-backed building-science research and Nature Geoscience co-author",
-	"19 years spanning systems architecture, building physics, simulation software, and digital fabrication",
+const experience = [
+	{
+		role: "R&D Systems Architect",
+		org: "RHEIA, LLC (Spun out from IBACOS)",
+		time: "2017 - Present",
+		location: "Phoenix, Arizona",
+		points: [
+			"Spearhead modeling, simulation, and system architecture for Rheia's physical-digital HVAC platform across 25,000+ home builds.",
+			"Formulated foundational plug-and-play HVAC system evaluations under DOE Building America funding, combining systems engineering with simple space conditioning.",
+			"Applied 3D CFD airflow modeling to early splitter-box junction studies, establishing fluid dynamics principles that informed Rheia's patented manifold and ferrule hardware designs.",
+			"Rearchitected the core HVAC modeling engine into a domain-driven, graph-capable architecture spanning loads, rooms, duct topology, zoning, and controls.",
+			"Engineered a next-generation controls architecture featuring system-state modeling, topology-aware adjustments, and design-to-runtime pathways.",
+			"Built the rheia-data pipeline to analyze design instances, field performance, installation consistency, and HVAC system behavior at scale.",
+			"Co-invented 2 U.S. Utility Patents (US 12,298,028 B2 & US 10,962,241 B2) covering flexible duct connection fittings, ferrule assemblies, and modular manifolds.",
+			"Instituted typed interfaces and Pydantic validation to reduce technical debt and improve maintainability across modeling workflows.",
+			"Translated building physics, airflow behavior, product constraints, and installation realities into digital models used by engineering, product, and field teams.",
+		],
+	},
+	{
+		role: "Principal Building Science & Systems Analyst",
+		org: "IBACOS",
+		time: "09/2010 - 12/2019",
+		location: "Pittsburgh, Pennsylvania",
+		points: [
+			"Evaluated airflow, HVAC performance, and building physics for national builder programs and R&D initiatives.",
+			"Investigated load behavior, duct performance, system imbalance, and installation sensitivity across hundreds of homes.",
+			"Uncovered systemic airflow issues through research on junction boxes and distribution geometries, informing early Rheia concepts.",
+			"Formulated modeling frameworks to evaluate energy performance and real-world HVAC system variability.",
+			"Devised field data-collection protocols and reconciled simulation outputs with installed system performance.",
+			"Authored builder guidance and technical documentation for engineers, utilities, and building-performance organizations.",
+		],
+	},
+	{
+		role: "Instructor",
+		org: "TechShop, Inc.",
+		time: "03/2013 - 2016",
+		location: "Pittsburgh, Pennsylvania",
+		points: [
+			"Delivered instruction in ShopBot SBU, Adobe Illustrator for CNC, Trotec Laser Cutter, and VCarvePro/Cut3D courses.",
+		],
+	},
+	{
+		role: "Computational Design & Fabrication Engineer",
+		org: "Situ Studio",
+		time: "06/2007 - 08/2010",
+		location: "Brooklyn, New York",
+		points: [
+			"Established computational design, digital fabrication, and architectural prototyping workflows for museum retrospectives and fine art installations.",
+			"Produced 3D digital reconstructions, micro 3D-printed building models, and custom 2-sided CNC foam tree milling for the Guggenheim Museum's 50th-anniversary Frank Lloyd Wright retrospective ('From Within Outward').",
+			"Co-produced surface projection mapping animations projected onto physical Taliesin topography models.",
+			"Programmed custom Processing (.pde) generative pattern engines to model deconstructing road networks and terrain swatches.",
+			"Reconstructed 3D digital models from serial grinding scans of pre-Marinoan metazoan sponge fossils and co-authored research published in Nature Geoscience (2010).",
+			"Created Rhino and Grasshopper software for Alyson Shotz's Transitional Objects, structuring sculptural surfaces for CNC fabrication and iteration.",
+			"Coordinated with architects, artists, engineers, and fabricators to align computational logic with material behavior and installation constraints.",
+		],
+	},
+];
+
+const education = [
+	{
+		school: "Pratt Institute",
+		degree: "MArch I, Architecture",
+		time: "2006 - 2008",
+	},
+	{
+		school: "Ball State University",
+		degree: "BS, Architecture",
+		time: "2002 - 2006",
+		details: [
+			"Virginia B. Ball Center Design Research Fellow: Completed interdisciplinary studio work focused on integrated design, environmental systems, material exploration, and collaborative research outcomes.",
+			"CapAsia IV: Conducted field research across Asian cities, studying cultural patterns, spatial systems, climate adaptation, building typologies, and material logic.",
+		],
+	},
 ];
 
 const skillGroups = [
 	{
-		name: "Modeling & Simulation",
+		name: "Building Physics & Systems",
 		skills: [
 			"HVAC simulation",
 			"Building physics",
@@ -24,10 +92,11 @@ const skillGroups = [
 			"System pressure dynamics",
 			"Controls logic",
 			"Manual J load integration",
+			"Lab pressure testing",
 		],
 	},
 	{
-		name: "Software & Data",
+		name: "Software & Data Engineering",
 		skills: [
 			"Python",
 			"Pandas / Data Pipelines",
@@ -35,52 +104,173 @@ const skillGroups = [
 			"TypeScript / Astro",
 			"SQL & Ingestion",
 			"Git & Web Tooling",
-		],
-	},
-	{
-		name: "Product & Hardware R&D",
-		skills: [
-			"Physical product design",
-			"3D printing & prototyping",
-			"Injection molding design",
-			"Lab pressure testing",
 			"Technical documentation",
 		],
 	},
 	{
-		name: "3D & Fabrication",
+		name: "Computational Design & Hardware",
 		skills: [
 			"Rhino 3D",
 			"Grasshopper (Parametric)",
+			"Geometric modeling",
 			"Digital fabrication",
 			"CNC machining workflows",
-			"Geometric modeling",
+			"Physical product design",
+			"Injection molding design",
+			"3D printing & prototyping",
 		],
 	},
 ];
+---
 
-const selectedWork = [
-	{
-		title: "Duct System Simulation Engine",
-		description:
-			"Rearchitected Rheia's core calculation engine into a domain-driven, graph-capable Python/TypeScript architecture converting Manual J loads into airflow, pressure drop, and acoustic simulations.",
-	},
-	{
-		title: "Home Verification Systems",
-		description:
-			"Built and maintained verification software used to model and validate over 25,000 residential HVAC duct designs across national homebuilders.",
-	},
-	{
-		title: "Field Performance Analytics Pipeline",
-		description:
-			"Built the rheia-data pipeline in Python to analyze design instances, installer logs, pressure signatures, and field performance at scale.",
-	},
-	{
-		title: "Automated Balancing & HVAC Controls",
-		description:
-			"Engineered next-generation controls architecture featuring system-state modeling, topology-aware adjustments, and design-to-runtime airflow balancing.",
-	},
-	{
-		title: "Embedded IoT Telemetry & Hardware Logging",
-		description:
-			"Built custom Python, Raspberry Pi, and LabJack T4 ADC data-logging systems to capture high-precision environmental and pressure telemetry.",
+<SiteLayout
+	title="Resume | Robert Beach"
+	description="Resume for Robert Beach, R&D Systems Architect & Computational Designer."
+	active="resume"
+>
+	<section class="mb-4">
+		<p class="text-uppercase small text-secondary fw-semibold mb-2">Resume</p>
+		<div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3">
+			<div class="content-measure">
+				<h1 class="display-6 fw-normal text-dark mb-2">Robert Beach</h1>
+				<p class="lead text-secondary mb-2">
+					R&amp;D Systems Architect | Building Physics, Simulation &amp; Computational Design
+				</p>
+				<p class="text-secondary mb-0">Phoenix, Arizona, United States</p>
+			</div>
+			<div class="d-flex flex-wrap gap-2 no-print">
+				<a class="btn btn-outline-dark flex-shrink-0" href="mailto:robert.k.beach+site@gmail.com">
+					Contact
+				</a>
+				<button class="btn btn-dark flex-shrink-0" type="button" onclick="window.print()">
+					Print / Save PDF
+				</button>
+			</div>
+		</div>
+	</section>
+
+	<section class="resume-section">
+		<div class="card">
+			<div class="card-body">
+				<h2 class="h5 fw-medium text-dark mb-3">Summary</h2>
+				<p class="text-secondary mb-0">
+					Accomplished systems architect and computational designer with 19 years of experience spanning building physics, HVAC simulation, software-enabled design workflows, Rhino/Grasshopper, parametric modeling, and digital fabrication. Rearchitected a core modeling engine supporting 25,000+ home builds, established computational design and prototyping processes, and built data pipelines and controls architectures that connect design logic directly to engineering, materials, and production. Co-inventor on two U.S. utility patents.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="resume-section">
+		<h2 class="h4 mb-3">Work Experience</h2>
+		<div class="vstack gap-3">
+			{
+				experience.map((item) => (
+					<article class="card">
+						<div class="card-body">
+							<div class="d-flex flex-column flex-md-row justify-content-between gap-2">
+								<div>
+									<h3 class="h5 mb-1">{item.role}</h3>
+									<p class="text-secondary mb-1">{item.org}</p>
+									<p class="small text-secondary mb-2">{item.location}</p>
+								</div>
+								<p class="small text-secondary mb-0">{item.time}</p>
+							</div>
+							<ul class="mb-0">
+								{item.points.map((point) => (
+									<li>{point}</li>
+								))}
+							</ul>
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="resume-section">
+		<h2 class="h4 mb-3">Education</h2>
+		<div class="vstack gap-3">
+			{
+				education.map((item) => (
+					<article class="card">
+						<div class="card-body">
+							<div class="d-flex flex-column flex-md-row justify-content-between gap-2">
+								<div>
+									<h3 class="h5 mb-1">{item.school}</h3>
+									<p class="text-secondary mb-1">{item.degree}</p>
+									{
+										item.details && (
+											<ul class="small text-secondary mb-0">
+												{item.details.map((detail) => (
+													<li>{detail}</li>
+												))}
+											</ul>
+										)
+									}
+								</div>
+								<p class="small text-secondary mb-0">{item.time}</p>
+							</div>
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="resume-section">
+		<h2 class="h4 mb-3">Skills</h2>
+		<div class="row g-3">
+			{
+				skillGroups.map((group) => (
+					<div class="col-lg-4">
+						<div class="card h-100">
+							<div class="card-body">
+								<h3 class="h6">{group.name}</h3>
+								<div class="d-flex flex-wrap gap-2">
+									{group.skills.map((skill) => (
+										<span class="badge text-bg-light border">{skill}</span>
+									))}
+								</div>
+							</div>
+						</div>
+					</div>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="resume-section">
+		<h2 class="h4 mb-3">Contact</h2>
+		<div class="list-group">
+			{
+				contactLinks.map((link) => (
+					<a class="list-group-item list-group-item-action" href={link.href}>
+						{link.label}
+					</a>
+				))
+			}
+		</div>
+	</section>
+</SiteLayout>
+
+<style>
+	.resume-section {
+		margin-top: 3.5rem;
+	}
+
+	.resume-section:first-of-type {
+		margin-top: 2.5rem;
+	}
+
+	.resume-section h2 {
+		margin-bottom: 1.25rem;
+		font-weight: 500;
+	}
+
+	@media print {
+		.resume-section {
+			margin-top: 1.5rem;
+			break-inside: avoid;
+		}
+	}
+</style>
